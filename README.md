@@ -38,45 +38,6 @@ projeto back end/
 └── composer.json
 ```
 
-## Instalação
-
-### 1. Configurar banco de dados
-
-Crie o banco e execute o script:
-
-```bash
-psql -U postgres -d petshop_db -f routes/script_banco.sql
-```
-
-### 2. Configurar .env
-
-Edite o arquivo `.env` com suas credenciais:
-
-```
-DB_HOST=127.0.0.1
-DB_PORT=5432
-DB_DATABASE=petshop_db
-DB_USERNAME=postgres
-DB_PASSWORD=sua_senha
-```
-
-### 3. Instalar dependências (autoload)
-
-```bash
-composer install
-```
-
-*Ou use o autoload manual já incluído em `index.php`.*
-
-### 4. Iniciar servidor
-
-**Servidor embutido do PHP:**
-```bash
-php -S localhost:8000 router.php
-```
-
-**Ou com Apache:** configure o DocumentRoot para a pasta `public/`
-
 ## Rotas da API (prefixo /v1)
 
 | Método | Rota | Descrição |
@@ -118,22 +79,6 @@ php -S localhost:8000 router.php
 | GET | /v1/agendamentos/{id} | Ver agendamento |
 | PUT/PATCH | /v1/agendamentos/{id} | Atualizar agendamento |
 | DELETE | /v1/agendamentos/{id} | Excluir agendamento |
-
-## Exemplos de Requisição
-
-**Criar raça:**
-```bash
-curl -X POST http://localhost:8000/v1/racas \
-  -H "Content-Type: application/json" \
-  -d '{"nome":"Golden Retriever","especie":"Cachorro"}'
-```
-
-**Criar agendamento com serviços:**
-```bash
-curl -X POST http://localhost:8000/v1/agendamentos \
-  -H "Content-Type: application/json" \
-  -d '{"data_hora":"2025-03-25 14:00:00","animal_id":1,"servicos":[1,2,3]}'
-```
 
 ## Padrões Aplicados
 
